@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Graphly — математика понятнее</title>
+<style>
+:root{--bg:#0b0d12;--panel:#131722;--panel2:#191f2c;--line:#272f40;--text:#eef2fa;--muted:#929caf;--accent:#8b7cff;--cyan:#55d6d0;--good:#5bd6a2;--bad:#ff7e88}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 20% -10%,#242047 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:11px;padding:10px 14px;background:#20283a;color:var(--text);transition:.18s}button:hover{border-color:var(--accent);transform:translateY(-1px)}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}button.ghost{background:transparent}
+header{height:72px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(16px,4vw,56px);position:sticky;top:0;background:#0b0d12eF;backdrop-filter:blur(14px);z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-size:21px;font-weight:800;letter-spacing:-.7px}.logo{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#a79aff,#6555db);display:grid;place-items:center;color:white;font-weight:900}.brand span{color:var(--accent)}
+nav{display:flex;gap:6px}nav button{background:transparent;border-color:transparent;color:var(--muted)}nav button.active{background:#24213e;color:#c9c1ff;border-color:#39315f}
+main{max-width:1180px;margin:32px auto;padding:0 20px 70px}.hero{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}.eyebrow{color:var(--cyan);font-size:12px;font-weight:750;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-1.6px;margin:7px 0}.hero p{color:var(--muted);margin:8px 0 0}.pill{border:1px solid #39315f;background:#211e39;color:#c7beff;border-radius:99px;padding:7px 12px;font-size:12px;white-space:nowrap}
+.grid{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(280px,.8fr);gap:18px}.card{background:linear-gradient(180deg,#151a26,#111620);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:0 14px 40px #0002}.card h2{font-size:17px;margin:0 0 14px;letter-spacing:-.3px}.graph-card{min-width:0}.toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.field{display:flex;align-items:center;gap:8px;background:#0c111b;border:1px solid var(--line);border-radius:11px;padding:0 12px;min-width:0;flex:1}.field label{color:var(--muted);font-size:13px;white-space:nowrap}.field input{background:transparent;border:0;outline:0;color:white;padding:11px 0;width:100%;min-width:80px}.field input:focus{outline:none}.hint{color:var(--muted);font-size:12px;margin:7px 0 14px}.canvas-wrap{position:relative;background:#0a0f18;border:1px solid #252d3c;border-radius:14px;overflow:hidden}.canvas-wrap canvas{display:block;width:100%;height:390px}.graph-legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:12px}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.side{display:flex;flex-direction:column;gap:18px}.stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #252c39}.stat:last-child{border:0}.stat span{color:var(--muted)}.stat strong{font-weight:650;text-align:right}.callout{background:#201d39;border:1px solid #39315f;border-radius:13px;padding:13px;color:#d9d3ff;font-size:13px;margin-top:12px}.section-title{font-size:23px;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 20px}.topic-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.topic{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px}.topic .emoji{font-size:25px}.topic h3{margin:9px 0 5px}.topic p{color:var(--muted);font-size:13px;margin:0}.lesson{margin-top:16px}.formula{font-family:ui-monospace,monospace;background:#0b1019;border:1px solid var(--line);border-radius:10px;padding:12px;color:#c9c1ff;margin:10px 0}.practice-box{max-width:720px}.answer-row{display:flex;gap:9px;margin-top:14px}.answer-row input{flex:1;min-width:0;background:#0c111b;border:1px solid var(--line);border-radius:10px;padding:11px;color:white}.feedback{margin-top:12px;font-size:14px}.muted{color:var(--muted)}.hidden{display:none!important}.footer{color:#697386;text-align:center;font-size:12px;margin-top:30px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.topic-grid{grid-template-columns:1fr 1fr}.hero{align-items:start;flex-direction:column}.canvas-wrap canvas{height:340px}}
+@media(max-width:520px){header{height:auto;min-height:64px;padding:12px 15px;align-items:flex-start;gap:12px;flex-direction:column}nav{width:100%;overflow:auto}nav button{padding:8px 10px;white-space:nowrap}main{padding:0 13px 50px;margin-top:22px}.card{padding:15px}.topic-grid{grid-template-columns:1fr}.toolbar button{flex:1}.canvas-wrap canvas{height:300px}}
+</style>
+</head>
+<body>
+<header><div class="brand"><div class="logo">G</div>graph<span>ly</span></div><nav>
+<button class="active" data-page="graph">Графики</button><button data-page="learn">Теория</button><button data-page="practice">Практика</button>
+</nav></header>
+<main>
+<section id="page-graph">
+<div class="hero"><div><div class="eyebrow">Математика • 7–11 классы</div><h1>Графики становятся понятнее.</h1><p>Введи функцию, исследуй её и разбери основные свойства.</p></div><div class="pill">✦ Учись в своём темпе</div></div>
+<div class="grid">
+<div class="card graph-card"><h2>Построитель графиков</h2>
+<div class="toolbar"><div class="field"><label>y =</label><input id="functionInput" value="x^2 - 4*x + 3" aria-label="Функция"></div><button class="primary" id="plotBtn">Построить</button></div>
+<div class="hint">Примеры: <button class="ghost example" data-f="x^2">x²</button> <button class="ghost example" data-f="2*x+1">2x + 1</button> <button class="ghost example" data-f="sin(x)">sin(x)</button> <button class="ghost example" data-f="abs(x)">|x|</button></div>
+<div class="canvas-wrap"><canvas id="graph" width="900" height="500"></canvas></div>
+<div class="graph-legend"><span><i class="dot" style="background:#9b8cff"></i>Функция</span><span><i class="dot" style="background:#55d6d0"></i>Оси координат</span><span>Масштаб: <b id="scaleLabel">−10…10</b></span></div>
+</div>
+<aside class="side">
+<div class="card"><h2>Исследование функции</h2><div class="stat"><span>Тип</span><strong id="fType">Квадратичная</strong></div><div class="stat"><span>Область определения</span><strong>Все действительные числа</strong></div><div class="stat"><span>Значение при x = 0</span><strong id="fZero">3</strong></div><div class="stat"><span>Направление ветвей</span><strong id="fDirection">Вверх ↑</strong></div><div class="callout" id="insight">Парабола — график квадратичной функции. Измени коэффициенты и посмотри, как меняется форма.</div></div>
+<div class="card"><h2>Быстрые действия</h2><div class="toolbar"><button id="zoomOut">− Уменьшить</button><button id="zoomIn">+ Увеличить</button></div><button class="ghost" id="resetView" style="width:100%">Сбросить масштаб</button><p class="hint">Можно менять масштаб кнопками. Перетаскивание графика появится в следующей версии.</p></div>
+</aside>
+</div>
+</section>
+<section id="page-learn" class="hidden">
+<div class="hero"><div><div class="eyebrow">Короткие объяснения</div><h1>Теория без лишнего.</h1><p>Основные виды функций школьной программы.</p></div></div>
+<div class="topic-grid">
+<article class="topic"><div class="emoji">📈</div><h3>Линейная функция</h3><p>Прямая линия, заданная формулой y = kx + b.</p><div class="formula">y = kx + b</div><p><b>k</b> — наклон прямой, <b>b</b> — пересечение с осью Y.</p></article>
+<article class="topic"><div class="emoji">∪</div><h3>Квадратичная функция</h3><p>График — парабола. Коэффициент a задаёт направление ветвей.</p><div class="formula">y = ax² + bx + c</div><p>Вершина — точка минимума или максимума.</p></article>
+<article class="topic"><div class="emoji">〰</div><h3>Обратная пропорциональность</h3><p>График состоит из двух ветвей гиперболы.</p><div class="formula">y = k / x</div><p>При k ≠ 0 график не пересекает оси координат.</p></article>
+<article class="topic"><div class="emoji">√</div><h3>Корень</h3><p>Функция квадратного корня определена при неотрицательном x.</p><div class="formula">y = √x</div><p>График начинается в точке (0; 0).</p></article>
+<article class="topic"><div class="emoji">|x|</div><h3>Модуль</h3><p>Модуль числа — расстояние от него до нуля.</p><div class="formula">y = |x|</div><p>График имеет V-образную форму.</p></article>
+<article class="topic"><div class="emoji">〽</div><h3>Тригонометрия</h3><p>Синус и косинус — периодические функции.</p><div class="formula">y = sin(x), y = cos(x)</div><p>Период синуса и косинуса равен 2π.</p></article>
+</div>
+<div class="card lesson"><h2>Как читать график?</h2><ol class="muted"><li>Найди точку на графике и определи её координаты (x; y).</li><li>Нули функции — места, где график пересекает ось X.</li><li>Промежутки возрастания и убывания показывают, как меняется y при увеличении x.</li><li>Область определения — все допустимые значения x.</li></ol></div>
+</section>
+<section id="page-practice" class="hidden">
+<div class="hero"><div><div class="eyebrow">Проверь себя</div><h1>Немного практики.</h1><p>Решай задания и сразу проверяй ответ.</p></div></div>
+<div class="card practice-box"><div class="pill">Задание 1 • Линейная функция</div><h2 style="margin-top:16px">Для функции y = 2x + 3 найди значение y при x = 4.</h2><p class="muted">Подставь значение x в формулу и вычисли результат.</p><div class="answer-row"><input id="answer" type="number" placeholder="Твой ответ"><button class="primary" id="checkAnswer">Проверить</button></div><div id="feedback" class="feedback" aria-live="polite"></div><button class="ghost" id="showHint" style="margin-top:12px">Подсказка</button><div id="hint" class="callout hidden">Подставь 4 вместо x: y = 2 · 4 + 3.</div></div>
+</section>
+<div class="footer">Graphly · Учиться математике может быть понятнее.</div>
+</main>
+<script>
+const canvas=document.getElementById('graph'),ctx=canvas.getContext('2d');let range=10;
+const input=document.getElementById('functionInput');
+function compile(expr){
+ // Безопасный разбор математического выражения без eval / new Function.
+ let source=expr.trim().replace(/π/g,'pi').replace(/\s+/g,'');
+ // Поддержка привычной школьной записи: 2x, 3(x+1), (x+1)(x-1).
+ source=source.replace(/(\d|x|pi|e|\))(?=(x|pi|e|\(|[a-zA-Z]))/gi,'$1*');
+ if(!source) throw Error('Введи формулу функции.');
+ const tokens=source.match(/(?:\d+(?:\.\d*)?|\.\d+)|(?:[a-zA-Z]+)|(?:\*\*|[+\-*/^(),])/g);
+ if(!tokens || tokens.join('')!==source) throw Error('Не удалось распознать формулу. Используй x, +, -, *, /, ^ и функции sin, cos, sqrt, abs.');
+ let pos=0;
+ const peek=()=>tokens[pos], take=()=>tokens[pos++];
+ function primary(){
+   const t=peek();
+   if(t==='+'){take();return primary()}
+   if(t==='-'){take();const a=primary();return x=>-a(x)}
+   if(t==='('){take();const a=expression();if(take()!==')')throw Error('Не хватает закрывающей скобки.');return a}
+   if(t && /^\d/.test(t)||t&&/^\.\d/.test(t)){take();const n=Number(t);return ()=>n}
+   if(t && /^[a-zA-Z]+$/.test(t)){
+     take();const name=t.toLowerCase();
+     if(name==='x')return x=>x;
+     if(name==='pi')return ()=>Math.PI;
+     if(name==='e')return ()=>Math.E;
+     const funcs={sin:Math.sin,cos:Math.cos,tan:Math.tan,sqrt:Math.sqrt,abs:Math.abs,log:Math.log10,ln:Math.log,exp:Math.exp};
+     if(funcs[name]){
+       if(take()!=='(')throw Error('После '+name+' поставь скобки, например '+name+'(x).');
+       const a=expression();if(take()!==')')throw Error('Не хватает закрывающей скобки.');
+       return x=>funcs[name](a(x));
+     }
+     throw Error('Неизвестное обозначение: '+t);
+   }
+   throw Error('Проверь формулу около «'+(t||'конца выражения')+'».');
+ }
+ function power(){let a=primary();if(peek()==='^'||peek()==='**'){take();const b=unary();const old=a;a=x=>Math.pow(old(x),b(x))}return a}
+ function unary(){return power()}
+ function term(){let a=unary();while(peek()==='*'||peek()==='/'){const op=take(),b=unary(),old=a;a=op==='*'?(x=>old(x)*b(x)):(x=>old(x)/b(x))}return a}
+ function expression(){let a=term();while(peek()==='+'||peek()==='-'){const op=take(),b=term(),old=a;a=op==='+'?(x=>old(x)+b(x)):(x=>old(x)-b(x))}return a}
+ const fn=expression();if(pos!==tokens.length)throw Error('Лишний символ: '+tokens[pos]);return fn;
+}
+function draw(){
+ const w=canvas.width,h=canvas.height,cx=w/2,cy=h/2,unit=w/(2*range),fnText=input.value;
+ ctx.clearRect(0,0,w,h);ctx.fillStyle='#0a0f18';ctx.fillRect(0,0,w,h);
+ ctx.strokeStyle='#202a3a';ctx.lineWidth=1;
+ for(let x=-range;x<=range;x++){let px=cx+x*unit;ctx.beginPath();ctx.moveTo(px,0);ctx.lineTo(px,h);ctx.stroke()}
+ for(let y=-range;y<=range;y++){let py=cy-y*unit;ctx.beginPath();ctx.moveTo(0,py);ctx.lineTo(w,py);ctx.stroke()}
+ ctx.strokeStyle='#55d6d0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,cy);ctx.lineTo(w,cy);ctx.moveTo(cx,0);ctx.lineTo(cx,h);ctx.stroke();
+ ctx.fillStyle='#8290a7';ctx.font='13px system-ui';ctx.textAlign='center';
+ for(let i=-range;i<=range;i+=Math.max(1,Math.round(range/5))){if(i!==0){ctx.fillText(i,cx+i*unit,cy+18);ctx.textAlign='left';ctx.fillText(i,cx+7,cy-i*unit-5);ctx.textAlign='center'}}
+ try{const fn=compile(fnText);ctx.strokeStyle='#a394ff';ctx.lineWidth=3;ctx.beginPath();let started=false;
+ for(let px=0;px<=w;px+=2){let x=(px-cx)/unit,y;try{y=fn(x)}catch{started=false;continue}let py=cy-y*unit;if(!Number.isFinite(py)||Math.abs(py)>h*4){started=false;continue}if(!started){ctx.moveTo(px,py);started=true}else ctx.lineTo(px,py)}
+ ctx.stroke();document.getElementById('insight').textContent='График построен. Изменяй формулу и наблюдай, как меняется зависимость между x и y.';
+ document.getElementById('fZero').textContent=Number(fn(0).toFixed(3));document.getElementById('fType').textContent=/\bx\s*\*\*\s*2/.test(fnText.replace(/\s/g,''))||/\bx\^2/.test(fnText)?'Квадратичная':'Зависит от формулы';
+ document.getElementById('fDirection').textContent=fnText.includes('-x^2')||fnText.includes('-x**2')?'Вниз ↓':'Смотри на график';
+ }catch(e){document.getElementById('insight').textContent=e.message||'Не удалось построить график. Проверь формулу.';document.getElementById('fZero').textContent='—';}
+ document.getElementById('scaleLabel').textContent='−'+range+'…'+range;
+}
+document.getElementById('plotBtn').onclick=draw;input.addEventListener('keydown',e=>{if(e.key==='Enter')draw()});
+document.querySelectorAll('.example').forEach(b=>b.onclick=()=>{input.value=b.dataset.f;draw()});
+document.getElementById('zoomIn').onclick=()=>{range=Math.max(2,range/1.5);draw()};
+document.getElementById('zoomOut').onclick=()=>{range=Math.min(50,range*1.5);draw()};
+document.getElementById('resetView').onclick=()=>{range=10;draw()};
+document.querySelectorAll('nav button[data-page]').forEach(b=>b.addEventListener('click',()=>{const page=b.dataset.page;document.querySelectorAll('nav button[data-page]').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('main section[id^="page-"]').forEach(sec=>sec.classList.toggle('hidden',sec.id!=='page-'+page));}));
+document.getElementById('checkAnswer').onclick=()=>{let v=Number(document.getElementById('answer').value),f=document.getElementById('feedback');if(document.getElementById('answer').value===''){f.textContent='Сначала введи ответ.';f.style.color='var(--muted)'}else if(v===11){f.textContent='Верно! 2 · 4 + 3 = 11. Отличная работа.';f.style.color='var(--good)'}else{f.textContent='Пока неверно. Проверь подстановку x = 4.';f.style.color='var(--bad)'}};
+document.getElementById('showHint').onclick=()=>document.getElementById('hint').classList.toggle('hidden');
+draw();
+</script>
+</body></html>
